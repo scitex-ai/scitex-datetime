@@ -130,7 +130,7 @@ is read from a scitex CONFIG when available, falling back to `"%Y-%m-%d %H:%M:%S
 the umbrella with `pip install scitex[datetime]` to use as
 `scitex.datetime` (Python) or `scitex datetime ...` (CLI).
 
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere — your machine, your terms.
 >1. The freedom to **study** how every step works — from raw data to final manuscript.
