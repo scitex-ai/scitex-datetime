@@ -12,6 +12,8 @@ versions follow [Semantic Versioning](https://semver.org/).
   by that offset. Zones (`Z`, `+0900`, `+09:00`) are now read in every format, also
   without a fraction. Text that follows and is not understood, such as `PM`, raises
   `ValueError` instead of being ignored.
+- CI: the checks (tests, import, audit, docs) run on GitHub's own machines when the organization
+  variable `CI_CHECKS_RUNS_ON` says so. Releases stay on our runners.
 
 ## [0.1.4] — 2026-01-05
 
