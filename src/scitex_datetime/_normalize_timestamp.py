@@ -165,25 +165,17 @@ def to_datetime(timestamp: Union[datetime, str, int, float]) -> datetime:
 
     # String format
     elif isinstance(timestamp, str):
-        # Handle nanosecond precision by truncating to microseconds
-        if "." in timestamp and len(timestamp.split(".")[-1]) > 6:
-            parts = timestamp.split(".")
-            # Keep only first 6 digits of fractional seconds
-            truncated_microseconds = parts[-1][:6]
-            # Handle cases where there might be additional text after microseconds
-            if not truncated_microseconds.isdigit():
-                # Extract just the digit portion
-                digits = re.match(r"(\d+)", parts[-1])
-                if digits:
-                    truncated_microseconds = digits.group(1)[:6]
-            timestamp = ".".join(parts[:-1] + [truncated_microseconds])
+        # Nanoseconds: datetime keeps six digits. Cut only the digits after them, so
+        # that whatever follows (a time zone, "PM") is still seen below.
+        text = re.sub(r"(:\d{2}\.\d{6})\d+", r"\1", timestamp.strip())
 
-        # Try parsing with various formats
+        # A zone may follow in any of the formats: "Z", "+0900", "+09:00", " +09:00"
         for fmt in ALTERNATIVE_FORMATS:
-            try:
-                return datetime.strptime(timestamp, fmt)
-            except ValueError:
-                continue
+            for zone in ("", "%z", " %z"):
+                try:
+                    return datetime.strptime(text, fmt + zone)
+                except ValueError:
+                    continue
 
         # If no format matched, raise error
         raise ValueError(

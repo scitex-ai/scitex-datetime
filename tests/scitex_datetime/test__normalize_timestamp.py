@@ -676,6 +676,63 @@ class TestEdgeCases:
 
 # --------------------------------------------------------------------------------
 
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "2010-06-18T10:15:00.123+09:00",
+        "2010-06-18T10:15:00.123456+0900",
+        "2010-06-18T10:15:00.123456789+09:00",
+        "2010-06-18T10:15:00+09:00",
+        "2010-06-18 10:15:00 +09:00",
+        "2010/06/18 10:15:00.5+09:00",
+    ],
+)
+def test_normalize_timestamp_uses_the_time_zone_of_the_text(text):
+    # Arrange
+    from scitex_datetime import normalize_timestamp
+
+    expected = "2010-06-18 01:15:00"
+    # Act
+    result = normalize_timestamp(text)
+    # Assert
+    assert result == expected
+
+
+@pytest.mark.parametrize("text", ["2010-06-18T10:15:00Z", "2010-06-18T10:15:00.123456Z"])
+def test_to_datetime_keeps_utc_written_as_z(text):
+    # Arrange
+    from scitex_datetime import to_datetime
+
+    expected = timedelta(0)
+    # Act
+    result = to_datetime(text).utcoffset()
+    # Assert
+    assert result == expected
+
+
+def test_to_datetime_cuts_nanoseconds_to_microseconds():
+    # Arrange
+    from scitex_datetime import to_datetime
+
+    text = "2010-06-18 10:15:00.123456789"
+    # Act
+    result = to_datetime(text)
+    # Assert
+    assert result == datetime(2010, 6, 18, 10, 15, 0, 123456)
+
+
+def test_to_datetime_refuses_text_it_does_not_understand():
+    """Reading 01:15 PM as 01:15 would be twelve hours wrong without a word."""
+    # Arrange
+    from scitex_datetime import to_datetime
+
+    text = "2010-06-18 01:15:00.123456 PM"
+    # Act
+    # Assert
+    with pytest.raises(ValueError, match="Could not parse"):
+        to_datetime(text)
+
 if __name__ == "__main__":
     import os
 
