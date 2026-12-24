@@ -7,6 +7,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Fix timestamps with a fraction of a second and a time zone, such as
+  `10:15:00.123+09:00`: the zone was dropped without a word, so the result was wrong
+  by that offset. Zones (`Z`, `+0900`, `+09:00`) are now read in every format, also
+  without a fraction. Text that follows and is not understood, such as `PM`, raises
+  `ValueError` instead of being ignored.
+
 ## [0.1.4] — 2026-01-05
 
 - ci: resync integrated release pipeline from scitex-dev v0.11.20
