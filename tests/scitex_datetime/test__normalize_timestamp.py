@@ -711,11 +711,12 @@ def test_to_datetime_keeps_utc_written_as_z(text):
     assert result == expected
 
 
-def test_to_datetime_cuts_nanoseconds_to_microseconds():
+@pytest.mark.parametrize("seconds", ["00", "0"])
+def test_to_datetime_cuts_nanoseconds_to_microseconds(seconds):
     # Arrange
     from scitex_datetime import to_datetime
 
-    text = "2010-06-18 10:15:00.123456789"
+    text = f"2010-06-18 10:15:{seconds}.123456789"
     # Act
     result = to_datetime(text)
     # Assert
@@ -732,6 +733,18 @@ def test_to_datetime_refuses_text_it_does_not_understand():
     # Assert
     with pytest.raises(ValueError, match="Could not parse"):
         to_datetime(text)
+
+def test_to_datetime_rejects_excess_precision_in_utc_offset():
+    # Arrange
+    from scitex_datetime import to_datetime
+
+    text = "2010-06-18T10:15:00+09:00:00.1234567"
+
+    # Act
+    # Assert
+    with pytest.raises(ValueError, match="Could not parse timestamp string:"):
+        to_datetime(text)
+
 
 if __name__ == "__main__":
     import os
