@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# Timestamp: "2026-01-05 14:30:00 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-code/src/scitex/datetime/_normalize_timestamp.py
 
 """
 Timestamp Standardization Utilities
@@ -167,7 +165,7 @@ def to_datetime(timestamp: Union[datetime, str, int, float]) -> datetime:
     elif isinstance(timestamp, str):
         # Nanoseconds: datetime keeps six digits. Cut only the digits after them, so
         # that whatever follows (a time zone, "PM") is still seen below.
-        text = re.sub(r"(:\d{2}\.\d{6})\d+", r"\1", timestamp.strip())
+        text = re.sub(r"^([^:]+:\d{1,2}:\d{1,2}\.\d{6})\d+", r"\1", timestamp.strip())
 
         # A zone may follow in any of the formats: "Z", "+0900", "+09:00", " +09:00"
         for fmt in ALTERNATIVE_FORMATS:

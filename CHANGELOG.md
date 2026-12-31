@@ -5,15 +5,12 @@ All notable changes to `scitex-datetime` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2027-01-01
 
-- Fix timestamps with a fraction of a second and a time zone, such as
-  `10:15:00.123+09:00`: the zone was dropped without a word, so the result was wrong
-  by that offset. Zones (`Z`, `+0900`, `+09:00`) are now read in every format, also
-  without a fraction. Text that follows and is not understood, such as `PM`, raises
-  `ValueError` instead of being ignored.
-- CI: the checks (tests, import, audit, docs) run on GitHub's own machines when the organization
-  variable `CI_CHECKS_RUNS_ON` says so. Releases stay on our runners.
+- Timestamp strings honor UTC offsets with or without fractional seconds. Precision
+  beyond microseconds is truncated, and unsupported suffixes raise `ValueError`.
+- The package includes browsable API documentation. Install the `docs` dependency
+  group to build the docs from source.
 
 ## [0.1.4] — 2026-01-05
 

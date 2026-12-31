@@ -5,6 +5,7 @@ after upgrading scitex-dev to refresh any pin in [dev].
 """
 
 import shutil
+from pathlib import Path
 
 import pytest
 
@@ -21,7 +22,7 @@ def test_audit_all_clean():
     from scitex_dev.testing import audit_all_for_package
 
     # Act
-    result = audit_all_for_package('scitex-datetime')
+    result = audit_all_for_package("scitex-datetime", path=Path(__file__).resolve().parents[2])
 
     # Assert — silent None return is the success signal; a violation raises.
     assert result is None

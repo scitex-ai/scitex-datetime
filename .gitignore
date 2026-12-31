@@ -28,3 +28,8 @@ docs/sphinx/api/
 !.scitex/dev/
 .scitex/dev/*
 !.scitex/dev/config.yaml
+
+# Local worktrees and generated documentation build state
+.worktrees/
+_sphinx_html/.doctrees/
+_sphinx_html/.buildinfo
