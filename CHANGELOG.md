@@ -5,7 +5,12 @@ All notable changes to `scitex-datetime` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2027-01-01
+
+- Timestamp strings honor UTC offsets with or without fractional seconds. Precision
+  beyond microseconds is truncated, and unsupported suffixes raise `ValueError`.
+- The package includes browsable API documentation. Install the `docs` dependency
+  group to build the docs from source.
 
 ## [0.1.4] — 2026-01-05
 

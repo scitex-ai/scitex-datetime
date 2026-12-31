@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# Timestamp: "2026-01-05 14:30:00 (ywatanabe)"
-# File: /home/ywatanabe/proj/scitex-code/src/scitex/datetime/_linspace.py
 
 """
 Datetime linspace utility for creating evenly spaced datetime arrays.

@@ -1,18 +1,19 @@
 """Sphinx configuration for scitex-datetime."""
 
-import os
 import sys
-
-sys.path.insert(0, os.path.abspath("../../src"))
-
-project = "scitex-datetime"
-copyright = "2026, Yusuke Watanabe"
-author = "Yusuke Watanabe"
+from pathlib import Path
 
 try:
-    from scitex_datetime import __version__ as release
-except ImportError:
-    release = "0.1.0"
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
+
+root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root / "src"))
+
+metadata = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+project = metadata["name"]
+release = metadata["version"]
 
 extensions = [
     "sphinx.ext.autodoc",
@@ -33,9 +34,6 @@ autodoc_default_options = {
     "private-members": False,
     "exclude-members": "__weakref__,__init__,__dict__,__module__",
 }
-
-# Heavy/optional deps mocked so RTD can build without installing them.
-autodoc_mock_imports = [""]
 
 autosummary_generate = True
 

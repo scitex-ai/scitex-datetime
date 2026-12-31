@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scitex-datetime"
-version = "0.1.5"
+version = "0.2.0"
 description = "Datetime helpers (linspace, normalize_timestamp, format helpers) — standalone module from the SciTeX ecosystem"
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.9"
-authors = [{name = "Yusuke Watanabe", email = "ywatanabe@scitex.ai"}]
+authors = [{name = "SciTeX"}]
 keywords = ["scitex", "datetime", "timestamp", "linspace"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -56,6 +56,7 @@ dev = [
 # (ci.yml: rtd-sphinx-build `dependency_group: docs`).
 [dependency-groups]
 docs = [
+    "tomli>=1.1.0; python_version < '3.11'",
     "sphinx>=7.0",
     "sphinx-rtd-theme>=2.0",
     "myst-parser>=2.0",
@@ -64,15 +65,15 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-datetime"
-Repository = "https://github.com/ywatanabe1989/scitex-datetime"
+Homepage = "https://github.com/scitex-ai/scitex-datetime"
+Repository = "https://github.com/scitex-ai/scitex-datetime"
 Documentation = "https://scitex-datetime.readthedocs.io"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-scitex_datetime = ["_skills/**/*.md"]
+scitex_datetime = ["_skills/**/*.md", "_sphinx_html/**/*"]
 
 [project.entry-points."scitex_dev.skills"]
 scitex-datetime = "scitex_datetime"
