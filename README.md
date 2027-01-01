@@ -90,20 +90,20 @@ provides the `scitex.datetime` import path.
 ```python
 import scitex_datetime as sxd
 
-# Linearly spaced timestamps
-sxd.linspace(start, stop, num=100)
-
 # Parse and standardize timestamps
-sxd.normalize_timestamp("2026-04-27T10:30:00")
-sxd.to_datetime("2026/04/27 10:30:00")
+start = sxd.to_datetime("2026/04/27 10:30:00Z")
+stop = sxd.normalize_timestamp("2026-04-27T19:30:10+09:00", return_as="datetime")
 sxd.validate_timestamp_format("2026-04-27 10:30:00")
 
+# Linearly spaced timestamps, including both endpoints
+sxd.linspace(start, stop, n_samples=11)
+
 # Format
-sxd.format_for_display(dt)       # "2026-04-27 10:30:00"
-sxd.format_for_filename(dt)      # "2026-04-27_103000"
+sxd.format_for_display(start)   # "2026-04-27 10:30:00"
+sxd.format_for_filename(start)  # "20260427_103000"
 
 # Time deltas
-sxd.get_time_delta_seconds(dt1, dt2)
+sxd.get_time_delta_seconds(start, stop)  # 10.0
 ```
 
 </details>
