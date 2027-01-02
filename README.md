@@ -9,7 +9,7 @@
 <p align="center"><b>Small datetime helpers — linspace, normalize, parse, format.</b></p>
 
 <p align="center">
-  <a href="https://scitex-datetime.readthedocs.io/">Full Documentation</a> · <code>uv pip install scitex-datetime[all]</code>
+  <a href="https://scitex-datetime.readthedocs.io/">Full Documentation</a> · <code>uv pip install scitex-datetime</code>
 </p>
 
 <!-- scitex-badges:start -->
@@ -30,32 +30,22 @@
 
 ## Quick Start
 
+Convert an offset-bearing timestamp to UTC before combining records from different sources. This example uses the Japan Meteorological Agency’s estimated origin time for the 2024 Noto Peninsula earthquake. [JMA earthquake catalog](https://www.data.jma.go.jp/eqev/data/bulletin/hypo.html)
+
 ```python
 import scitex_datetime as sxd
 
-dt = sxd.to_datetime("2026/04/27 10:30:00")
-print(sxd.format_for_filename(dt))   # "2026-04-27_103000"
+local_time = "2024-01-01T16:10:22.570+09:00"
+utc_time = sxd.normalize_timestamp(local_time, return_as="datetime")
+print(utc_time.isoformat(timespec="milliseconds"))  # 2024-01-01T07:10:22.570+00:00
 ```
 
-## Demo
-
-```mermaid
-flowchart LR
-    S1["'2026/04/27 10:30:00'"] --> P["sxd.to_datetime()"]
-    S2["'2026-04-27T10:30:00'"] --> N["sxd.normalize_timestamp()"]
-    P --> D["datetime"]
-    N --> D
-    D --> F["sxd.format_for_filename()<br/>→ '2026-04-27_103000'"]
-    A["start, stop"] --> L["sxd.linspace(num=100)"]
-    L --> R["[datetime, ...]"]
-```
-
-<p align="center"><sub><b>Figure 1.</b> Demo path. Parse and normalize converge on datetimes, then format for filenames; linspace covers ranges.</sub></p>
+Use `return_as="datetime"` to retain the UTC offset and fractional seconds. Numeric timestamps are Unix seconds, so divide epoch milliseconds by `1000` before passing them in.
 
 ## Installation
 
 ```bash
-uv pip install "scitex-datetime[all]"
+uv pip install scitex-datetime
 ```
 
 <details>
@@ -65,8 +55,8 @@ uv pip install "scitex-datetime[all]"
 
 | Extra | Pulls in |
 |---|---|
-| `all` | scitex-io + `dev` (recommended) |
-| `dev` | pytest, pytest-cov, ruff, Sphinx (maintainer tooling) |
+| `all` | scitex-io for configurable timestamp formats, plus `dev` |
+| `dev` | pytest, pytest-cov, and ruff |
 
 ```bash
 uv pip install -e ".[dev]"               # editable install for contributors
@@ -87,8 +77,8 @@ flowchart LR
 
 <p align="center"><sub><b>Figure 2.</b> Helper flow. Raw strings parse to standard datetimes for display or filenames; linspace builds uniform arrays.</sub></p>
 
-Pure-stdlib datetime helpers; the umbrella `scitex.datetime` import path
-is preserved via a `sys.modules`-alias bridge.
+The Python API works with standard `datetime` objects. The SciTeX umbrella
+provides the `scitex.datetime` import path.
 
 ## 1 Interfaces
 
@@ -100,20 +90,20 @@ is preserved via a `sys.modules`-alias bridge.
 ```python
 import scitex_datetime as sxd
 
-# Linearly spaced timestamps
-sxd.linspace(start, stop, num=100)
-
 # Parse and standardize timestamps
-sxd.normalize_timestamp("2026-04-27T10:30:00")
-sxd.to_datetime("2026/04/27 10:30:00")
+start = sxd.to_datetime("2026/04/27 10:30:00Z")
+stop = sxd.normalize_timestamp("2026-04-27T19:30:10+09:00", return_as="datetime")
 sxd.validate_timestamp_format("2026-04-27 10:30:00")
 
+# Linearly spaced timestamps, including both endpoints
+sxd.linspace(start, stop, n_samples=11)
+
 # Format
-sxd.format_for_display(dt)       # "2026-04-27 10:30:00"
-sxd.format_for_filename(dt)      # "2026-04-27_103000"
+sxd.format_for_display(start)   # "2026-04-27 10:30:00"
+sxd.format_for_filename(start)  # "20260427_103000"
 
 # Time deltas
-sxd.get_time_delta_seconds(dt1, dt2)
+sxd.get_time_delta_seconds(start, stop)  # 10.0
 ```
 
 </details>
